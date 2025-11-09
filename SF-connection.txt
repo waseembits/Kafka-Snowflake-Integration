@@ -1,0 +1,25 @@
+name=snowflake-connector
+connector.class=com.snowflake.kafka.connector.SnowflakeSinkConnector
+tasks.max=8
+
+# --- Kafka topic mapping ---
+topics=hello_world
+snowflake.topic2table.map=hello_world:MY_SF_TABLE
+
+# --- Snowflake connection info ---
+snowflake.url.name=MG*******.us-west-2.snowflakecomputing.com
+snowflake.user.name=SEEM00
+snowflake.private.key=-----BEGIN PRIVATE KEY----------END PRIVATE KEY-----\n
+snowflake.database.name=CLASS_STOCKS
+snowflake.schema.name=PUBLIC
+snowflake.role.name=ACCOUNTADMIN
+snowflake.ingestion.method=snowpipe
+
+# --- Buffers ---
+buffer.count.records=10000
+buffer.flush.time=60
+buffer.size.bytes=5000000
+
+# --- Converters ---
+key.converter=com.snowflake.kafka.connector.records.SnowflakeJsonConverter
+value.converter=com.snowflake.kafka.connector.records.SnowflakeJsonConverter
